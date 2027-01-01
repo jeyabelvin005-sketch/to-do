@@ -1,11 +1,11 @@
-(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n).catch(()=>{})}})();var e={apiKey:`AIzaSyAfaahiYJ4SZ3ffUEd-RgAfOWTiLsXh2qE`,authDomain:`todo-tracker-69db1.firebaseapp.com`,projectId:`todo-tracker-69db1`,storageBucket:`todo-tracker-69db1.firebasestorage.app`,messagingSenderId:`200031883510`,appId:`1:200031883510:web:010f7ee01ecbd82dc05cd7`,measurementId:`G-B2DBM7EY8T`};if(!window.firebase)throw Error(`Firebase CDN scripts must load before app modules.`);window.firebase.apps.length?window.firebase.app():window.firebase.initializeApp(e);var t=window.firebase.auth(),n=window.firebase.firestore();function r(e){e.innerHTML=`
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n).catch(()=>{})}})(),window.firebase.apps.length?window.firebase.app():window.firebase.initializeApp({apiKey:`AIzaSyB_7IKWt25yTegm1HItWIDnFn1ffdlgaE`,authDomain:`to-do-calendar-d8cad.firebaseapp.com`,projectId:`to-do-calendar-d8cad`,storageBucket:`to-do-calendar-d8cad.firebasestorage.app`,messagingSenderId:`896360154350`,appId:`1:896360154350:web:b1572df5f475ebb70e9fff`});var e=window.firebase.auth(),t=window.firebase.firestore();function n(t){t.innerHTML=`
     <form class="auth-form" id="loginForm">
       <div class="auth-error" id="loginError"></div>
       <input class="input" type="email" id="loginEmail" placeholder="Email" required autocomplete="email">
       <input class="input" type="password" id="loginPassword" placeholder="Password" required minlength="6" autocomplete="current-password">
       <a href="#" class="auth-link" id="forgotLink">Forgot password?</a>
       <button class="btn btn-primary" type="submit" id="loginBtn">Login</button>
-    </form>`;let n=e.querySelector(`#loginForm`),r=e.querySelector(`#loginError`),a=e.querySelector(`#loginBtn`);n.addEventListener(`submit`,async n=>{n.preventDefault(),r.textContent=``,r.style.color=``,a.disabled=!0,a.textContent=`Signing in...`;try{await t.signInWithEmailAndPassword(e.querySelector(`#loginEmail`).value.trim(),e.querySelector(`#loginPassword`).value)}catch(e){r.textContent=i(e.code),a.disabled=!1,a.textContent=`Login`}}),e.querySelector(`#forgotLink`).addEventListener(`click`,async n=>{n.preventDefault();let a=e.querySelector(`#loginEmail`).value.trim();if(!a)r.textContent=`Enter your email first.`;else try{await t.sendPasswordResetEmail(a),r.style.color=`var(--success)`,r.textContent=`Reset link sent to your email.`}catch(e){r.textContent=i(e.code)}})}function i(e){return{"auth/invalid-email":`Invalid email.`,"auth/user-not-found":`No account with that email.`,"auth/wrong-password":`Wrong password.`,"auth/invalid-credential":`Invalid email or password.`,"auth/email-already-in-use":`Email already registered.`,"auth/weak-password":`Password too short.`,"auth/too-many-requests":`Too many attempts. Try later.`,"auth/network-request-failed":`Network error.`}[e]||`Something went wrong.`}function a(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`}function o(){return a(new Date)}var s=null;function c(e,t=`info`,n=3e3){let r=(s||(s=document.createElement(`div`),s.className=`toast-wrap`,document.body.appendChild(s)),s),i=document.createElement(`div`);i.className=`toast ${t}`,i.textContent=e,r.appendChild(i),setTimeout(()=>i.remove(),n)}var l=new Date().getFullYear(),u=new Date().getMonth(),d=o(),f=`calendar`,p=()=>n.collection(`users`).doc(t.currentUser.uid).collection(`tasks`),m=[`JANUARY`,`FEBRUARY`,`MARCH`,`APRIL`,`MAY`,`JUNE`,`JULY`,`AUGUST`,`SEPTEMBER`,`OCTOBER`,`NOVEMBER`,`DECEMBER`],h=[`ஜனவரி`,`பிப்ரவரி`,`மார்ச்`,`ஏப்ரல்`,`மே`,`ஜூன்`,`ஜூலை`,`ஆகஸ்ட்`,`செப்டம்பர்`,`அக்டோபர்`,`நவம்பர்`,`டிசம்பர்`],g=[`திங்கள்`,`செவ்வாய்`,`புதன்`,`வியாழன்`,`வெள்ளி`,`சனி`,`ஞாயிறு`],_=[`MON`,`TUE`,`WED`,`THU`,`FRI`,`SAT`,`SUN`],v=`
+    </form>`;let n=t.querySelector(`#loginForm`),i=t.querySelector(`#loginError`),a=t.querySelector(`#loginBtn`);n.addEventListener(`submit`,async n=>{n.preventDefault(),i.textContent=``,i.style.color=``,a.disabled=!0,a.textContent=`Signing in...`;try{await e.signInWithEmailAndPassword(t.querySelector(`#loginEmail`).value.trim(),t.querySelector(`#loginPassword`).value)}catch(e){i.textContent=r(e.code),a.disabled=!1,a.textContent=`Login`}}),t.querySelector(`#forgotLink`).addEventListener(`click`,async n=>{n.preventDefault();let a=t.querySelector(`#loginEmail`).value.trim();if(!a)i.textContent=`Enter your email first.`;else try{await e.sendPasswordResetEmail(a),i.style.color=`var(--success)`,i.textContent=`Reset link sent to your email.`}catch(e){i.textContent=r(e.code)}})}function r(e){return{"auth/invalid-email":`Invalid email.`,"auth/user-not-found":`No account with that email.`,"auth/wrong-password":`Wrong password.`,"auth/invalid-credential":`Invalid email or password.`,"auth/email-already-in-use":`Email already registered.`,"auth/weak-password":`Password too short.`,"auth/too-many-requests":`Too many attempts. Try later.`,"auth/network-request-failed":`Network error.`}[e]||`Something went wrong.`}function i(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`}function a(){return i(new Date)}var o=null;function s(e,t=`info`,n=3e3){let r=(o||(o=document.createElement(`div`),o.className=`toast-wrap`,document.body.appendChild(o)),o),i=document.createElement(`div`);i.className=`toast ${t}`,i.textContent=e,r.appendChild(i),setTimeout(()=>i.remove(),n)}var c=new Date().getFullYear(),l=new Date().getMonth(),u=a(),d=`calendar`,f=()=>t.collection(`users`).doc(e.currentUser.uid).collection(`tasks`),p=[`JANUARY`,`FEBRUARY`,`MARCH`,`APRIL`,`MAY`,`JUNE`,`JULY`,`AUGUST`,`SEPTEMBER`,`OCTOBER`,`NOVEMBER`,`DECEMBER`],m=[`ஜனவரி`,`பிப்ரவரி`,`மார்ச்`,`ஏப்ரல்`,`மே`,`ஜூன்`,`ஜூலை`,`ஆகஸ்ட்`,`செப்டம்பர்`,`அக்டோபர்`,`நவம்பர்`,`டிசம்பர்`],h=[`திங்கள்`,`செவ்வாய்`,`புதன்`,`வியாழன்`,`வெள்ளி`,`சனி`,`ஞாயிறு`],g=[`MON`,`TUE`,`WED`,`THU`,`FRI`,`SAT`,`SUN`],_=`
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
 .calendar-page {
@@ -448,10 +448,10 @@
   .cal-weekday .en { font-size: 7px; }
   .day-hero-title { font-size: 26px; }
 }
-`;async function y(e){(function(){let e=document.getElementById(`cal-styles`);e||(e=document.createElement(`style`),e.id=`cal-styles`,document.head.appendChild(e)),e.textContent=v})(),e.innerHTML=`<div class="calendar-page" id="calRoot"></div>`,await b(),x()}async function b(){let e=await p().orderBy(`createdAt`,`asc`).get();window.__allTasks=e.docs.map(e=>({id:e.id,...e.data()}))}function x(){let e=document.getElementById(`calRoot`);e&&(f===`day`?function(e){let n=o(),r=d>n,i=new Date(d+`T00:00:00`),s=i.toLocaleDateString(`en-US`,{weekday:`long`}),l=i.toLocaleDateString(`en-US`,{month:`long`,day:`numeric`,year:`numeric`}),u=(window.__allTasks||[]).filter(e=>(e.createdDate||a(new Date(e.createdAt||Date.now())))<=d),m=u.filter(e=>e.completions&&e.completions[d]).length,h=u.length===0?`<div class="day-empty">
+`;async function v(e){(function(){let e=document.getElementById(`cal-styles`);e||(e=document.createElement(`style`),e.id=`cal-styles`,document.head.appendChild(e)),e.textContent=_})(),e.innerHTML=`<div class="calendar-page" id="calRoot"></div>`,await y(),b()}async function y(){let e=await f().orderBy(`createdAt`,`asc`).get();window.__allTasks=e.docs.map(e=>({id:e.id,...e.data()}))}function b(){let t=document.getElementById(`calRoot`);t&&(d===`day`?function(t){let n=a(),r=u>n,o=new Date(u+`T00:00:00`),c=o.toLocaleDateString(`en-US`,{weekday:`long`}),l=o.toLocaleDateString(`en-US`,{month:`long`,day:`numeric`,year:`numeric`}),p=(window.__allTasks||[]).filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=u),m=p.filter(e=>e.completions&&e.completions[u]).length,h=p.length===0?`<div class="day-empty">
          <div class="big">No tasks for this day</div>
          <div>Add your first task above.</div>
-       </div>`:u.map(e=>{let t=!!(e.completions&&e.completions[d]);return`
+       </div>`:p.map(e=>{let t=!!(e.completions&&e.completions[u]);return`
           <div class="day-task-card ${t?`is-done`:``}">
             <div class="day-task-left">
               <button class="day-check ${t?`done`:``}" data-toggle="${e.id}" ${r?`disabled`:``} title="Toggle done">
@@ -463,7 +463,7 @@
               <button class="day-del" data-del="${e.id}">Delete</button>
             </div>
           </div>
-        `}).join(``);e.innerHTML=`
+        `}).join(``);t.innerHTML=`
     <div class="cal-top">
       <div class="cal-brand">
         TO-DO
@@ -479,11 +479,11 @@
 
       <div class="day-hero">
         <div>
-          <div class="day-hero-kicker">${s}</div>
+          <div class="day-hero-kicker">${c}</div>
           <div class="day-hero-title">${l}</div>
         </div>
         <div class="day-progress">
-          <div class="num">${m}/${u.length}</div>
+          <div class="num">${m}/${p.length}</div>
           <div class="lbl">Completed</div>
         </div>
       </div>
@@ -497,7 +497,7 @@
 
       <div class="day-list">${h}</div>
     </div>
-  `,e.querySelector(`#logoutBtn`).addEventListener(`click`,()=>t.signOut()),e.querySelector(`#backBtn`).addEventListener(`click`,()=>{f=`calendar`,x()});let g=e.querySelector(`#dayTaskInput`),_=e.querySelector(`#dayAddBtn`),v=async()=>{let e=g.value.trim();if(!e)return c(`Enter a task first`,`error`);if(e.length>100)return c(`Max 100 characters`,`error`);if((window.__allTasks||[]).some(t=>t.text.toLowerCase()===e.toLowerCase()))return c(`Task already exists`,`error`);let t={text:e,createdDate:d,completions:{},createdAt:Date.now()},n=await p().add(t);window.__allTasks=window.__allTasks||[],window.__allTasks.push({id:n.id,...t}),c(`Task added`,`success`),x()};_.addEventListener(`click`,v),g.addEventListener(`keypress`,e=>{e.key===`Enter`&&v()}),e.querySelectorAll(`[data-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.toggle))}),e.querySelectorAll(`[data-del]`).forEach(e=>{e.addEventListener(`click`,()=>C(e.dataset.del))})}(e):function(e){let n=o(),r=window.__allTasks||[];e.innerHTML=`
+  `,t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#backBtn`).addEventListener(`click`,()=>{d=`calendar`,b()});let g=t.querySelector(`#dayTaskInput`),_=t.querySelector(`#dayAddBtn`),v=async()=>{let e=g.value.trim();if(!e)return s(`Enter a task first`,`error`);if(e.length>100)return s(`Max 100 characters`,`error`);if((window.__allTasks||[]).some(t=>t.text.toLowerCase()===e.toLowerCase()))return s(`Task already exists`,`error`);let t={text:e,createdDate:u,completions:{},createdAt:Date.now()},n=await f().add(t);window.__allTasks=window.__allTasks||[],window.__allTasks.push({id:n.id,...t}),s(`Task added`,`success`),b()};_.addEventListener(`click`,v),g.addEventListener(`keypress`,e=>{e.key===`Enter`&&v()}),t.querySelectorAll(`[data-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>x(e.dataset.toggle))}),t.querySelectorAll(`[data-del]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.del))})}(t):function(t){let n=a(),r=window.__allTasks||[];t.innerHTML=`
     <div class="cal-top">
       <div class="cal-brand">
         TO-DO
@@ -509,9 +509,9 @@
     <div class="cal-wrap">
       <div class="cal-month">
         <div class="cal-month-title">
-          <span class="en">${m[u]}</span>
-          <span class="ta">${h[u]}</span>
-          <span class="yr">${l}</span>
+          <span class="en">${p[l]}</span>
+          <span class="ta">${m[l]}</span>
+          <span class="yr">${c}</span>
         </div>
         <div class="cal-nav">
           <button class="cal-btn" id="prevMonth">‹ Prev</button>
@@ -521,9 +521,9 @@
       </div>
 
       <div class="cal-weekdays">
-        ${_.map((e,t)=>`
+        ${g.map((e,t)=>`
           <div class="cal-weekday">
-            <span class="ta">${g[t]}</span>
+            <span class="ta">${h[t]}</span>
             <span class="en">${e}</span>
           </div>
         `).join(``)}
@@ -531,16 +531,16 @@
 
       <div class="cal-grid" id="dateGrid"></div>
     </div>
-  `;let i=e.querySelector(`#dateGrid`),s=new Date(l,u,1).getDay();s=s===0?6:s-1;let c=new Date(l,u+1,0).getDate(),p=``;for(let e=0;e<s;e++)p+=`<div class="cal-cell empty"></div>`;for(let e=1;e<=c;e++){let t=`${l}-${String(u+1).padStart(2,`0`)}-${String(e).padStart(2,`0`)}`,i=new Date(l,u,e),o=i.getDay()===0?6:i.getDay()-1,s=[`cal-cell`];t===n&&s.push(`today`),t===d&&s.push(`selected`);let c=r.filter(e=>(e.createdDate||a(new Date(e.createdAt||Date.now())))<=t),f=c.filter(e=>e.completions&&e.completions[t]).length,m=c.length,h=m>0?`<span class="cal-cell-count ${m>0&&f===m?`complete`:``}">${f}/${m}</span>`:``;p+=`
+  `;let o=t.querySelector(`#dateGrid`),s=new Date(c,l,1).getDay();s=s===0?6:s-1;let f=new Date(c,l+1,0).getDate(),_=``;for(let e=0;e<s;e++)_+=`<div class="cal-cell empty"></div>`;for(let e=1;e<=f;e++){let t=`${c}-${String(l+1).padStart(2,`0`)}-${String(e).padStart(2,`0`)}`,a=new Date(c,l,e),o=a.getDay()===0?6:a.getDay()-1,s=[`cal-cell`];t===n&&s.push(`today`),t===u&&s.push(`selected`);let d=r.filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=t),f=d.filter(e=>e.completions&&e.completions[t]).length,p=d.length,m=p>0?`<span class="cal-cell-count ${p>0&&f===p?`complete`:``}">${f}/${p}</span>`:``;_+=`
       <div class="${s.join(` `)}" data-date="${t}">
         <div class="cal-cell-top">
-          <span class="cal-cell-dayname">${_[o]}</span>
-          ${h}
+          <span class="cal-cell-dayname">${g[o]}</span>
+          ${m}
         </div>
         <div class="cal-cell-num">${e}</div>
         <div class="cal-cell-foot">${t===n?`TODAY`:`VIEW TASKS`}</div>
       </div>
-    `}i.innerHTML=p,i.querySelectorAll(`.cal-cell[data-date]`).forEach(e=>{e.addEventListener(`click`,()=>{d=e.dataset.date,f=`day`,x()})}),e.querySelector(`#logoutBtn`).addEventListener(`click`,()=>t.signOut()),e.querySelector(`#prevMonth`).addEventListener(`click`,()=>w(-1)),e.querySelector(`#nextMonth`).addEventListener(`click`,()=>w(1)),e.querySelector(`#todayBtn`).addEventListener(`click`,()=>{let e=new Date;l=e.getFullYear(),u=e.getMonth(),d=o(),x()})}(e))}async function S(e){if(d>o())return c(`Cannot complete a future date`,`error`);let t=(window.__allTasks||[]).find(t=>t.id===e);if(!t)return;t.completions=t.completions||{};let n=!!t.completions[d];n?delete t.completions[d]:t.completions[d]=!0,x();try{await p().doc(e).update({completions:t.completions})}catch{n?t.completions[d]=!0:delete t.completions[d],x(),c(`Could not save`,`error`)}}async function C(e){let t=(window.__allTasks||[]).find(t=>t.id===e);if(t&&await function(e){return new Promise(t=>{let n=document.createElement(`div`);n.className=`modal-backdrop`,n.innerHTML=`
+    `}o.innerHTML=_,o.querySelectorAll(`.cal-cell[data-date]`).forEach(e=>{e.addEventListener(`click`,()=>{u=e.dataset.date,d=`day`,b()})}),t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#prevMonth`).addEventListener(`click`,()=>C(-1)),t.querySelector(`#nextMonth`).addEventListener(`click`,()=>C(1)),t.querySelector(`#todayBtn`).addEventListener(`click`,()=>{let e=new Date;c=e.getFullYear(),l=e.getMonth(),u=a(),b()})}(t))}async function x(e){if(u>a())return s(`Cannot complete a future date`,`error`);let t=(window.__allTasks||[]).find(t=>t.id===e);if(!t)return;t.completions=t.completions||{};let n=!!t.completions[u];n?delete t.completions[u]:t.completions[u]=!0,b();try{await f().doc(e).update({completions:t.completions})}catch{n?t.completions[u]=!0:delete t.completions[u],b(),s(`Could not save`,`error`)}}async function S(e){let t=(window.__allTasks||[]).find(t=>t.id===e);if(t&&await function(e){return new Promise(t=>{let n=document.createElement(`div`);n.className=`modal-backdrop`,n.innerHTML=`
       <div class="modal">
         <h3>Confirm</h3>
         <p style="color:var(--text-dim);margin-bottom:20px;">${e}</p>
@@ -548,7 +548,7 @@
           <button class="btn btn-ghost" data-a="no">Cancel</button>
           <button class="btn btn-danger" data-a="yes">Confirm</button>
         </div>
-      </div>`,document.body.appendChild(n),n.addEventListener(`click`,e=>{let r=e.target.dataset.a;(r===`yes`||r===`no`)&&(n.remove(),t(r===`yes`)),e.target===n&&(n.remove(),t(!1))})})}(`Delete "${t.text}"?`))try{await p().doc(e).delete(),window.__allTasks=(window.__allTasks||[]).filter(t=>t.id!==e),c(`Task deleted`,`success`),x()}catch{c(`Could not delete`,`error`)}}function w(e){(u+=e)<0&&(u=11,l--),u>11&&(u=0,l++),x()}var T=document.getElementById(`app`);t.onAuthStateChanged(e=>{e?function(e,t){y(e)}(T,e):function(e){e.innerHTML=`
+      </div>`,document.body.appendChild(n),n.addEventListener(`click`,e=>{let r=e.target.dataset.a;(r===`yes`||r===`no`)&&(n.remove(),t(r===`yes`)),e.target===n&&(n.remove(),t(!1))})})}(`Delete "${t.text}"?`))try{await f().doc(e).delete(),window.__allTasks=(window.__allTasks||[]).filter(t=>t.id!==e),s(`Task deleted`,`success`),b()}catch{s(`Could not delete`,`error`)}}function C(e){(l+=e)<0&&(l=11,c--),l>11&&(l=0,c++),b()}var w=document.getElementById(`app`);e.onAuthStateChanged(i=>{i?function(e,t){v(e)}(w,i):function(i){i.innerHTML=`
     <div class="auth-page">
       <div class="auth-card">
         <h1>to-do</h1>
@@ -559,7 +559,7 @@
         </div>
         <div id="auth-body"></div>
       </div>
-    </div>`;let a=e.querySelector(`#auth-body`),o=e.querySelectorAll(`.auth-tabs button`);o.forEach(e=>e.addEventListener(`click`,()=>{o.forEach(e=>e.classList.remove(`active`)),e.classList.add(`active`),e.dataset.tab===`login`?r(a):function(e){e.innerHTML=`
+    </div>`;let a=i.querySelector(`#auth-body`),o=i.querySelectorAll(`.auth-tabs button`);o.forEach(i=>i.addEventListener(`click`,()=>{o.forEach(e=>e.classList.remove(`active`)),i.classList.add(`active`),i.dataset.tab===`login`?n(a):function(n){n.innerHTML=`
     <form class="auth-form" id="signupForm">
       <div class="auth-error" id="signupError"></div>
       <input class="input" type="text" id="signupName" placeholder="Display name" required minlength="2" maxlength="20" autocomplete="off">
@@ -567,4 +567,4 @@
       <input class="input" type="password" id="signupPassword" placeholder="Password (min 6)" required minlength="6" autocomplete="new-password">
       <input class="input" type="password" id="signupConfirm" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
       <button class="btn btn-primary" type="submit" id="signupBtn">Create account</button>
-    </form>`;let r=e.querySelector(`#signupForm`),a=e.querySelector(`#signupError`),o=e.querySelector(`#signupBtn`);r.addEventListener(`submit`,async r=>{r.preventDefault(),a.textContent=``;let s=e.querySelector(`#signupName`).value.trim(),c=e.querySelector(`#signupEmail`).value.trim(),l=e.querySelector(`#signupPassword`).value,u=e.querySelector(`#signupConfirm`).value;if(!/^[a-zA-Z0-9_ ]+$/.test(s))a.textContent=`Use letters, numbers, spaces, underscore only.`;else if(l!==u)a.textContent=`Passwords do not match.`;else{o.disabled=!0,o.textContent=`Creating...`;try{let e=await t.createUserWithEmailAndPassword(c,l);await n.collection(`users`).doc(e.user.uid).set({email:c,displayName:s,createdAt:Date.now(),updatedAt:Date.now()},{merge:!0})}catch(e){a.textContent=i(e.code),o.disabled=!1,o.textContent=`Create account`}}})}(a)})),r(a)}(T)});
+    </form>`;let i=n.querySelector(`#signupForm`),a=n.querySelector(`#signupError`),o=n.querySelector(`#signupBtn`);i.addEventListener(`submit`,async i=>{i.preventDefault(),a.textContent=``;let s=n.querySelector(`#signupName`).value.trim(),c=n.querySelector(`#signupEmail`).value.trim(),l=n.querySelector(`#signupPassword`).value,u=n.querySelector(`#signupConfirm`).value;if(!/^[a-zA-Z0-9_ ]+$/.test(s))a.textContent=`Use letters, numbers, spaces, underscore only.`;else if(l!==u)a.textContent=`Passwords do not match.`;else{o.disabled=!0,o.textContent=`Creating...`;try{let n=await e.createUserWithEmailAndPassword(c,l);await t.collection(`users`).doc(n.user.uid).set({email:c,displayName:s,createdAt:Date.now(),updatedAt:Date.now()},{merge:!0})}catch(e){a.textContent=r(e.code),o.disabled=!1,o.textContent=`Create account`}}})}(a)})),n(a)}(w)});
