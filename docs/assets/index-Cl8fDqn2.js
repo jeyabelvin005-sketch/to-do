@@ -5,7 +5,7 @@
       <input class="input" type="password" id="loginPassword" placeholder="Password" required minlength="6" autocomplete="current-password">
       <a href="#" class="auth-link" id="forgotLink">Forgot password?</a>
       <button class="btn btn-primary" type="submit" id="loginBtn">Login</button>
-    </form>`;let n=t.querySelector(`#loginForm`),i=t.querySelector(`#loginError`),a=t.querySelector(`#loginBtn`);n.addEventListener(`submit`,async n=>{n.preventDefault(),i.textContent=``,i.style.color=``,a.disabled=!0,a.textContent=`Signing in...`;try{await e.signInWithEmailAndPassword(t.querySelector(`#loginEmail`).value.trim(),t.querySelector(`#loginPassword`).value)}catch(e){i.textContent=r(e.code),a.disabled=!1,a.textContent=`Login`}}),t.querySelector(`#forgotLink`).addEventListener(`click`,async n=>{n.preventDefault();let a=t.querySelector(`#loginEmail`).value.trim();if(!a)i.textContent=`Enter your email first.`;else try{await e.sendPasswordResetEmail(a),i.style.color=`var(--success)`,i.textContent=`Reset link sent to your email.`}catch(e){i.textContent=r(e.code)}})}function r(e){return{"auth/invalid-email":`Invalid email.`,"auth/user-not-found":`No account with that email.`,"auth/wrong-password":`Wrong password.`,"auth/invalid-credential":`Invalid email or password.`,"auth/email-already-in-use":`Email already registered.`,"auth/weak-password":`Password too short.`,"auth/too-many-requests":`Too many attempts. Try later.`,"auth/network-request-failed":`Network error.`}[e]||`Something went wrong.`}function i(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`}function a(){return i(new Date)}var o=null;function s(e,t=`info`,n=3e3){let r=(o||(o=document.createElement(`div`),o.className=`toast-wrap`,document.body.appendChild(o)),o),i=document.createElement(`div`);i.className=`toast ${t}`,i.textContent=e,r.appendChild(i),setTimeout(()=>i.remove(),n)}var c=new Date().getFullYear(),l=new Date().getMonth(),u=a(),d=`calendar`,f=()=>t.collection(`users`).doc(e.currentUser.uid).collection(`tasks`),p=[`JANUARY`,`FEBRUARY`,`MARCH`,`APRIL`,`MAY`,`JUNE`,`JULY`,`AUGUST`,`SEPTEMBER`,`OCTOBER`,`NOVEMBER`,`DECEMBER`],m=[`ஜனவரி`,`பிப்ரவரி`,`மார்ச்`,`ஏப்ரல்`,`மே`,`ஜூன்`,`ஜூலை`,`ஆகஸ்ட்`,`செப்டம்பர்`,`அக்டோபர்`,`நவம்பர்`,`டிசம்பர்`],h=[`திங்கள்`,`செவ்வாய்`,`புதன்`,`வியாழன்`,`வெள்ளி`,`சனி`,`ஞாயிறு`],g=[`MON`,`TUE`,`WED`,`THU`,`FRI`,`SAT`,`SUN`],_=`
+    </form>`;let n=t.querySelector(`#loginForm`),i=t.querySelector(`#loginError`),a=t.querySelector(`#loginBtn`);n.addEventListener(`submit`,async n=>{n.preventDefault(),i.textContent=``,i.style.color=``,a.disabled=!0,a.textContent=`Signing in...`;try{await e.signInWithEmailAndPassword(t.querySelector(`#loginEmail`).value.trim(),t.querySelector(`#loginPassword`).value)}catch(e){i.textContent=r(e.code),a.disabled=!1,a.textContent=`Login`}}),t.querySelector(`#forgotLink`).addEventListener(`click`,async n=>{n.preventDefault();let a=t.querySelector(`#loginEmail`).value.trim();if(!a)i.textContent=`Enter your email first.`;else try{await e.sendPasswordResetEmail(a),i.style.color=`var(--success)`,i.textContent=`Reset link sent to your email.`}catch(e){i.textContent=r(e.code)}})}function r(e){return{"auth/invalid-email":`Invalid email.`,"auth/user-not-found":`No account with that email.`,"auth/wrong-password":`Wrong password.`,"auth/invalid-credential":`Invalid email or password.`,"auth/email-already-in-use":`Email already registered.`,"auth/weak-password":`Password too short.`,"auth/too-many-requests":`Too many attempts. Try later.`,"auth/network-request-failed":`Network error.`}[e]||`Something went wrong.`}function i(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`}function a(){return i(new Date)}function o(e){return String(e).replace(/[&<>"']/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#039;`})[e])}var s=null;function c(e,t=`info`,n=3e3){let r=(s||(s=document.createElement(`div`),s.className=`toast-wrap`,document.body.appendChild(s)),s),i=document.createElement(`div`);i.className=`toast ${t}`,i.textContent=e,r.appendChild(i),setTimeout(()=>i.remove(),n)}var l=new Date().getFullYear(),u=new Date().getMonth(),d=a(),f=`calendar`,p={},m=()=>t.collection(`users`).doc(e.currentUser.uid).collection(`tasks`),h=[`JANUARY`,`FEBRUARY`,`MARCH`,`APRIL`,`MAY`,`JUNE`,`JULY`,`AUGUST`,`SEPTEMBER`,`OCTOBER`,`NOVEMBER`,`DECEMBER`],g=[`ஜனவரி`,`பிப்ரவரி`,`மார்ச்`,`ஏப்ரல்`,`மே`,`ஜூன்`,`ஜூலை`,`ஆகஸ்ட்`,`செப்டம்பர்`,`அக்டோபர்`,`நவம்பர்`,`டிசம்பர்`],_=[`திங்கள்`,`செவ்வாய்`,`புதன்`,`வியாழன்`,`வெள்ளி`,`சனி`,`ஞாயிறு`],v=[`MON`,`TUE`,`WED`,`THU`,`FRI`,`SAT`,`SUN`],y=`
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 .calendar-page {
@@ -90,7 +90,6 @@
 .cal-weekday .ta { display: block; font-size: 12px; font-weight: 600; color: var(--white); white-space: nowrap; }
 .cal-weekday .en { display: block; font-size: 9px; letter-spacing: 1.5px; color: var(--accent); margin-top: 2px; font-weight: 700; }
 
-/* Full-screen 7-column calendar grid */
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -128,7 +127,6 @@
   pointer-events: none;
 }
 
-/* LEVEL 2: Full day complete — steady bright glow (no blink) + more stars */
 .cal-cell.all-done {
   background: linear-gradient(145deg, #133336 0%, #1e5f6b 100%);
   border-color: #7ef2ff;
@@ -146,10 +144,9 @@
   color: #010001;
   border-color: #ffffff;
   box-shadow: 0 0 10px rgba(255,255,255,0.8);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* More static sparkles (no blink) */
 .cal-sparkle {
   position: absolute;
   pointer-events: none;
@@ -165,7 +162,6 @@
 .cal-sparkle.s5 { bottom: 6px; left: 34%; font-size: 10px; color: #ffe66d; }
 .cal-sparkle.s6 { top: 12px; left: 18px; font-size: 9px; opacity: 0.85; }
 
-/* LEVEL 1: Partial day — small steady glow */
 .cal-cell.partial-done {
   border-color: #46a7b5;
   box-shadow: 0 0 10px rgba(70, 167, 181, 0.45), inset 0 0 8px rgba(54, 125, 138, 0.2);
@@ -176,26 +172,29 @@
   color: #ffffff;
 }
 
-/* Missed tasks on a past date */
-.cal-cell.has-missed {
-  border-color: rgba(255, 110, 110, 0.65);
-}
-.cal-cell.has-missed .cal-cell-count {
-  border-color: rgba(255, 110, 110, 0.8);
-  color: #ffd5d5;
-}
-
+.cal-cell.has-missed { border-color: rgba(255, 110, 110, 0.65); }
+.cal-cell.has-missed .cal-cell-count { border-color: rgba(255, 110, 110, 0.8); color: #ffd5d5; }
 .cal-cell.today { border-color: var(--white); box-shadow: inset 0 0 0 1.5px var(--white); }
 .cal-cell.selected { background: var(--panel-2); border-color: var(--white); }
 
 .cal-cell-top { display: flex; justify-content: space-between; align-items: center; min-height: 18px; position: relative; z-index: 2; }
 .cal-cell-dayname { font-size: 9px; letter-spacing: 1.6px; color: var(--accent); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
-.cal-cell-count { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: var(--white); background: rgba(1,0,1,0.6); border: 1px solid var(--line); padding: 2px 7px; border-radius: 20px; white-space: nowrap; }
+.cal-cell-count {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--white);
+  background: rgba(1,0,1,0.6);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
 .cal-cell-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; color: var(--white); line-height: 1; margin: auto 0; position: relative; z-index: 2; }
 .cal-cell-foot { font-size: 9px; letter-spacing: 1.4px; color: var(--dim); text-transform: uppercase; white-space: nowrap; position: relative; z-index: 2; font-weight: 600; }
 
-/* ===== DAY TASKS PAGE ===== */
-.day-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px 0; }
+/* ===== DAY TASKS + MEMORY NOTE PAGE ===== */
+.day-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px 0; flex: 1; display: flex; flex-direction: column; }
 .day-back-row { margin-bottom: 18px; }
 .day-hero { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
 .day-hero-kicker { font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
@@ -218,10 +217,62 @@
 .day-task-text { font-size: 15px; color: var(--white); word-break: break-word; }
 .day-task-card.is-done .day-task-text { text-decoration: line-through; color: var(--muted); }
 .day-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--muted); padding: 6px 10px; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; border-radius: 3px; }
-.day-empty { text-align: center; padding: 42px 16px; border: 1px dashed var(--line); border-radius: 5px; color: var(--dim); }
-.day-empty .big { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--white); margin-bottom: 4px; }
+.day-empty { text-align: center; padding: 36px 16px; border: 1px dashed var(--line); border-radius: 5px; color: var(--dim); }
+.day-empty .big { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--white); margin-bottom: 4px; }
 
-/* Mobile: fill screen fully (60%+ / full area used) */
+/* Memory / Note Box */
+.note-box {
+  margin-top: 28px;
+  background: linear-gradient(145deg, #102c2f, #133336);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+}
+.note-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+.note-sub {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.note-textarea {
+  width: 100%;
+  min-height: 130px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--white);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
+.note-textarea:focus { outline: none; border-color: var(--accent); }
+.note-textarea::placeholder { color: var(--dim); }
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.note-status {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
 @media (max-width: 760px) {
   .calendar-page { padding-bottom: 0; }
   .cal-top { padding: 14px 14px; }
@@ -241,12 +292,16 @@
   }
   .cal-cell {
     min-height: 84px;
-    padding: 5px 5px 4px;
+    padding: 5px 4px 4px;
   }
   .cal-cell-dayname { display: none; }
   .cal-cell-foot { display: none; }
-  .cal-cell-num { font-size: 34px; margin: auto 0; }
-  .cal-cell-count { font-size: 9px; padding: 1px 5px; }
+  .cal-cell-num { font-size: 38px; margin: auto 0; }
+  .cal-cell-count {
+    font-size: 14px;
+    padding: 2px 8px;
+    font-weight: 800;
+  }
   .cal-sparkle.s1 { font-size: 11px; }
   .cal-sparkle.s2 { font-size: 9px; }
   .cal-sparkle.s3 { font-size: 10px; }
@@ -254,14 +309,56 @@
   .cal-sparkle.s5 { font-size: 8px; }
   .cal-sparkle.s6 { display: none; }
   .cal-nav .cal-btn { padding: 7px 10px; font-size: 9px; }
-  .day-wrap { padding: 18px 12px 0; }
+  .day-wrap { padding: 18px 12px 24px; }
   .day-hero-title { font-size: 28px; }
+  .note-title { font-size: 20px; }
+  .note-textarea { min-height: 110px; }
 }
-`;async function v(e){(function(){let e=document.getElementById(`cal-styles`);e||(e=document.createElement(`style`),e.id=`cal-styles`,document.head.appendChild(e)),e.textContent=_})(),e.innerHTML=`<div class="calendar-page" id="calRoot"></div>`,await y(),b()}async function y(){let e=await f().orderBy(`createdAt`,`asc`).get();window.__allTasks=e.docs.map(e=>({id:e.id,...e.data()}))}function b(){let t=document.getElementById(`calRoot`);t&&(d===`day`?function(t){let n=a(),r=u>n,o=new Date(u+`T00:00:00`),c=o.toLocaleDateString(`en-US`,{weekday:`long`}),l=o.toLocaleDateString(`en-US`,{month:`long`,day:`numeric`,year:`numeric`}),p=(window.__allTasks||[]).filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=u),m=p.filter(e=>e.completions&&e.completions[u]).length,h=p.length===0?`<div class="day-empty"><div class="big">No tasks for this day</div><div>Add your first task above.</div></div>`:p.map(e=>{let t=!!(e.completions&&e.completions[u]);return`
+`;async function b(e){(function(){let e=document.getElementById(`cal-styles`);e||(e=document.createElement(`style`),e.id=`cal-styles`,document.head.appendChild(e)),e.textContent=y})(),e.innerHTML=`<div class="calendar-page" id="calRoot"></div>`,await x(),w()}async function x(){let e=await m().orderBy(`createdAt`,`asc`).get();window.__allTasks=e.docs.map(e=>({id:e.id,...e.data()}))}async function S(n){try{let r=await t.collection(`users`).doc(e.currentUser.uid).collection(`notes`).doc(n).get();return r.exists&&r.data().text||``}catch{return p[n]||``}}async function C(n,r){p[n]=r,await t.collection(`users`).doc(e.currentUser.uid).collection(`notes`).doc(n).set({date:n,text:r,updatedAt:Date.now()},{merge:!0})}function w(){let t=document.getElementById(`calRoot`);t&&(f===`day`?T(t):function(t){let n=a(),r=window.__allTasks||[];t.innerHTML=`
+    <div class="cal-top">
+      <div class="cal-brand">TO-DO<small>MONTHLY CALENDAR</small></div>
+      <button class="cal-btn" id="logoutBtn">Logout</button>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal-month">
+        <div class="cal-month-title">
+          <span class="en">${h[u]}</span>
+          <span class="ta">${g[u]}</span>
+          <span class="yr">${l}</span>
+        </div>
+        <div class="cal-nav">
+          <button class="cal-btn" id="prevMonth">‹ Prev</button>
+          <button class="cal-btn" id="todayBtn">Today</button>
+          <button class="cal-btn" id="nextMonth">Next ›</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        ${v.map((e,t)=>`<div class="cal-weekday"><span class="ta">${_[t]}</span><span class="en">${e}</span></div>`).join(``)}
+      </div>
+      <div class="cal-grid" id="dateGrid"></div>
+    </div>
+  `;let o=t.querySelector(`#dateGrid`),s=new Date(l,u,1).getDay();s=s===0?6:s-1;let c=new Date(l,u+1,0).getDate(),p=``;for(let e=0;e<s;e++)p+=`<div class="cal-cell empty"></div>`;for(let e=1;e<=c;e++){let t=`${l}-${String(u+1).padStart(2,`0`)}-${String(e).padStart(2,`0`)}`,a=new Date(l,u,e),o=a.getDay()===0?6:a.getDay()-1,s=r.filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=t),c=s.length,f=s.filter(e=>e.completions&&e.completions[t]).length,m=t<n,h=c>0&&f===c,g=c>0&&f>0&&f<c,_=m&&c>0&&f<c,y=[`cal-cell`];t===n&&y.push(`today`),t===d&&y.push(`selected`),h?y.push(`all-done`):g&&y.push(`partial-done`),_&&y.push(`has-missed`);let b=c>0?`<span class="cal-cell-count">${f}/${c}</span>`:``,x=``;h&&(x=`
+        <span class="cal-sparkle s1">✦</span>
+        <span class="cal-sparkle s2">✧</span>
+        <span class="cal-sparkle s3">✨</span>
+        <span class="cal-sparkle s4">✦</span>
+        <span class="cal-sparkle s5">✧</span>
+        <span class="cal-sparkle s6">✦</span>
+      `),p+=`
+      <div class="${y.join(` `)}" data-date="${t}">
+        ${x}
+        <div class="cal-cell-top">
+          <span class="cal-cell-dayname">${v[o]}</span>
+          ${b}
+        </div>
+        <div class="cal-cell-num">${e}</div>
+        <div class="cal-cell-foot">${h?`COMPLETE ✦`:t===n?`TODAY`:`VIEW TASKS`}</div>
+      </div>
+    `}o.innerHTML=p,o.querySelectorAll(`.cal-cell[data-date]`).forEach(e=>{e.addEventListener(`click`,()=>{d=e.dataset.date,f=`day`,w()})}),t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#prevMonth`).addEventListener(`click`,()=>O(-1)),t.querySelector(`#nextMonth`).addEventListener(`click`,()=>O(1)),t.querySelector(`#todayBtn`).addEventListener(`click`,()=>{let e=new Date;l=e.getFullYear(),u=e.getMonth(),d=a(),w()})}(t))}async function T(t){let n=a(),r=d>n,s=new Date(d+`T00:00:00`),l=s.toLocaleDateString(`en-US`,{weekday:`long`}),u=s.toLocaleDateString(`en-US`,{month:`long`,day:`numeric`,year:`numeric`}),p=(window.__allTasks||[]).filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=d),h=p.filter(e=>e.completions&&e.completions[d]).length,g=await S(d),_=p.length===0?`<div class="day-empty"><div class="big">No tasks for this day</div><div>Add your first task above.</div></div>`:p.map(e=>{let t=!!(e.completions&&e.completions[d]);return`
           <div class="day-task-card ${t?`is-done`:``}">
             <div class="day-task-left">
               <button class="day-check ${t?`done`:``}" data-toggle="${e.id}" ${r?`disabled`:``}>${t?`✓`:``}</button>
-              <span class="day-task-text">${function(e){return String(e).replace(/[&<>"']/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#039;`})[e])}(e.text)}</span>
+              <span class="day-task-text">${o(e.text)}</span>
             </div>
             <div class="day-task-actions">
               <button class="day-del" data-del="${e.id}">Delete</button>
@@ -276,62 +373,32 @@
       <div class="day-back-row"><button class="cal-btn" id="backBtn">← Back to Calendar</button></div>
       <div class="day-hero">
         <div>
-          <div class="day-hero-kicker">${c}</div>
-          <div class="day-hero-title">${l}</div>
+          <div class="day-hero-kicker">${l}</div>
+          <div class="day-hero-title">${u}</div>
         </div>
         <div class="day-progress">
-          <div class="num">${m}/${p.length}</div>
+          <div class="num">${h}/${p.length}</div>
           <div class="lbl">Completed</div>
         </div>
       </div>
       ${r?`<div class="day-future-note">Future date — you can plan tasks now.</div>`:``}
       <div class="day-add-box">
-        <input class="day-input" id="dayTaskInput" placeholder="Add a task for ${l}..." maxlength="100" />
+        <input class="day-input" id="dayTaskInput" placeholder="Add a task for ${u}..." maxlength="100" />
         <button class="cal-btn cal-btn-solid" id="dayAddBtn">Add Task</button>
       </div>
-      <div class="day-list">${h}</div>
-    </div>
-  `,t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#backBtn`).addEventListener(`click`,()=>{d=`calendar`,b()});let g=t.querySelector(`#dayTaskInput`),_=t.querySelector(`#dayAddBtn`),v=async()=>{let e=g.value.trim();if(!e)return s(`Enter a task first`,`error`);if(e.length>100)return s(`Max 100 characters`,`error`);let t={text:e,createdDate:u,completions:{},createdAt:Date.now()},n=await f().add(t);window.__allTasks=window.__allTasks||[],window.__allTasks.push({id:n.id,...t}),s(`Task added`,`success`),b()};_.addEventListener(`click`,v),g.addEventListener(`keypress`,e=>{e.key===`Enter`&&v()}),t.querySelectorAll(`[data-toggle]`).forEach(e=>e.addEventListener(`click`,()=>x(e.dataset.toggle))),t.querySelectorAll(`[data-del]`).forEach(e=>e.addEventListener(`click`,()=>S(e.dataset.del)))}(t):function(t){let n=a(),r=window.__allTasks||[];t.innerHTML=`
-    <div class="cal-top">
-      <div class="cal-brand">TO-DO<small>MONTHLY CALENDAR</small></div>
-      <button class="cal-btn" id="logoutBtn">Logout</button>
-    </div>
-    <div class="cal-wrap">
-      <div class="cal-month">
-        <div class="cal-month-title">
-          <span class="en">${p[l]}</span>
-          <span class="ta">${m[l]}</span>
-          <span class="yr">${c}</span>
-        </div>
-        <div class="cal-nav">
-          <button class="cal-btn" id="prevMonth">‹ Prev</button>
-          <button class="cal-btn" id="todayBtn">Today</button>
-          <button class="cal-btn" id="nextMonth">Next ›</button>
+      <div class="day-list">${_}</div>
+
+      <div class="note-box">
+        <div class="note-title">Daily Note & Memories</div>
+        <div class="note-sub">Reminders • Happy moments • Thoughts</div>
+        <textarea id="dayNoteInput" class="note-textarea" placeholder="Write something to remember about this day...">${o(g)}</textarea>
+        <div class="note-actions">
+          <span class="note-status" id="noteStatus">${g?`Saved note loaded`:`No note yet`}</span>
+          <button class="cal-btn cal-btn-solid" id="saveNoteBtn">Save Note</button>
         </div>
       </div>
-      <div class="cal-weekdays">
-        ${g.map((e,t)=>`<div class="cal-weekday"><span class="ta">${h[t]}</span><span class="en">${e}</span></div>`).join(``)}
-      </div>
-      <div class="cal-grid" id="dateGrid"></div>
     </div>
-  `;let o=t.querySelector(`#dateGrid`),s=new Date(c,l,1).getDay();s=s===0?6:s-1;let f=new Date(c,l+1,0).getDate(),_=``;for(let e=0;e<s;e++)_+=`<div class="cal-cell empty"></div>`;for(let e=1;e<=f;e++){let t=`${c}-${String(l+1).padStart(2,`0`)}-${String(e).padStart(2,`0`)}`,a=new Date(c,l,e),o=a.getDay()===0?6:a.getDay()-1,s=r.filter(e=>(e.createdDate||i(new Date(e.createdAt||Date.now())))<=t),d=s.length,f=s.filter(e=>e.completions&&e.completions[t]).length,p=t<n,m=d>0&&f===d,h=d>0&&f>0&&f<d,v=p&&d>0&&f<d,y=[`cal-cell`];t===n&&y.push(`today`),t===u&&y.push(`selected`),m?y.push(`all-done`):h&&y.push(`partial-done`),v&&y.push(`has-missed`);let b=d>0?`<span class="cal-cell-count">${f}/${d}</span>`:``,x=``;m&&(x=`
-        <span class="cal-sparkle s1">✦</span>
-        <span class="cal-sparkle s2">✧</span>
-        <span class="cal-sparkle s3">✨</span>
-        <span class="cal-sparkle s4">✦</span>
-        <span class="cal-sparkle s5">✧</span>
-        <span class="cal-sparkle s6">✦</span>
-      `),_+=`
-      <div class="${y.join(` `)}" data-date="${t}">
-        ${x}
-        <div class="cal-cell-top">
-          <span class="cal-cell-dayname">${g[o]}</span>
-          ${b}
-        </div>
-        <div class="cal-cell-num">${e}</div>
-        <div class="cal-cell-foot">${m?`COMPLETE ✦`:t===n?`TODAY`:`VIEW TASKS`}</div>
-      </div>
-    `}o.innerHTML=_,o.querySelectorAll(`.cal-cell[data-date]`).forEach(e=>{e.addEventListener(`click`,()=>{u=e.dataset.date,d=`day`,b()})}),t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#prevMonth`).addEventListener(`click`,()=>C(-1)),t.querySelector(`#nextMonth`).addEventListener(`click`,()=>C(1)),t.querySelector(`#todayBtn`).addEventListener(`click`,()=>{let e=new Date;c=e.getFullYear(),l=e.getMonth(),u=a(),b()})}(t))}async function x(e){if(u>a())return s(`Cannot complete a future date`,`error`);let t=(window.__allTasks||[]).find(t=>t.id===e);if(!t)return;t.completions=t.completions||{};let n=!!t.completions[u];n?delete t.completions[u]:t.completions[u]=!0,b();try{await f().doc(e).update({completions:t.completions})}catch{n?t.completions[u]=!0:delete t.completions[u],b(),s(`Could not save`,`error`)}}async function S(e){let t=(window.__allTasks||[]).find(t=>t.id===e);t&&await function(e){return new Promise(t=>{let n=document.createElement(`div`);n.className=`modal-backdrop`,n.innerHTML=`
+  `,t.querySelector(`#logoutBtn`).addEventListener(`click`,()=>e.signOut()),t.querySelector(`#backBtn`).addEventListener(`click`,()=>{f=`calendar`,w()});let v=t.querySelector(`#dayTaskInput`),y=t.querySelector(`#dayAddBtn`),b=async()=>{let e=v.value.trim();if(!e)return c(`Enter a task first`,`error`);if(e.length>100)return c(`Max 100 characters`,`error`);let t={text:e,createdDate:d,completions:{},createdAt:Date.now()},n=await m().add(t);window.__allTasks=window.__allTasks||[],window.__allTasks.push({id:n.id,...t}),c(`Task added`,`success`),w()};y.addEventListener(`click`,b),v.addEventListener(`keypress`,e=>{e.key===`Enter`&&b()}),t.querySelectorAll(`[data-toggle]`).forEach(e=>e.addEventListener(`click`,()=>E(e.dataset.toggle))),t.querySelectorAll(`[data-del]`).forEach(e=>e.addEventListener(`click`,()=>D(e.dataset.del)));let x=t.querySelector(`#dayNoteInput`),T=t.querySelector(`#saveNoteBtn`),O=t.querySelector(`#noteStatus`);T.addEventListener(`click`,async()=>{T.disabled=!0,T.textContent=`Saving...`;try{await C(d,x.value),O.textContent=`Saved just now ✓`,c(`Note saved`,`success`)}catch{O.textContent=`Save failed`,c(`Could not save note`,`error`)}finally{T.disabled=!1,T.textContent=`Save Note`}})}async function E(e){if(d>a())return c(`Cannot complete a future date`,`error`);let t=(window.__allTasks||[]).find(t=>t.id===e);if(!t)return;t.completions=t.completions||{};let n=!!t.completions[d];n?delete t.completions[d]:t.completions[d]=!0,w();try{await m().doc(e).update({completions:t.completions})}catch{n?t.completions[d]=!0:delete t.completions[d],w(),c(`Could not save`,`error`)}}async function D(e){let t=(window.__allTasks||[]).find(t=>t.id===e);t&&await function(e){return new Promise(t=>{let n=document.createElement(`div`);n.className=`modal-backdrop`,n.innerHTML=`
       <div class="modal">
         <h3>Confirm</h3>
         <p style="color:var(--text-dim);margin-bottom:20px;">${e}</p>
@@ -339,7 +406,7 @@
           <button class="btn btn-ghost" data-a="no">Cancel</button>
           <button class="btn btn-danger" data-a="yes">Confirm</button>
         </div>
-      </div>`,document.body.appendChild(n),n.addEventListener(`click`,e=>{let r=e.target.dataset.a;(r===`yes`||r===`no`)&&(n.remove(),t(r===`yes`)),e.target===n&&(n.remove(),t(!1))})})}(`Delete "${t.text}"?`)&&(await f().doc(e).delete(),window.__allTasks=(window.__allTasks||[]).filter(t=>t.id!==e),b())}function C(e){(l+=e)<0&&(l=11,c--),l>11&&(l=0,c++),b()}var w=document.getElementById(`app`);e.onAuthStateChanged(i=>{i?function(e,t){v(e)}(w,i):function(i){i.innerHTML=`
+      </div>`,document.body.appendChild(n),n.addEventListener(`click`,e=>{let r=e.target.dataset.a;(r===`yes`||r===`no`)&&(n.remove(),t(r===`yes`)),e.target===n&&(n.remove(),t(!1))})})}(`Delete "${t.text}"?`)&&(await m().doc(e).delete(),window.__allTasks=(window.__allTasks||[]).filter(t=>t.id!==e),w())}function O(e){(u+=e)<0&&(u=11,l--),u>11&&(u=0,l++),w()}var k=document.getElementById(`app`);e.onAuthStateChanged(i=>{i?function(e,t){b(e)}(k,i):function(i){i.innerHTML=`
     <div class="auth-page">
       <div class="auth-card">
         <h1>to-do</h1>
@@ -358,4 +425,4 @@
       <input class="input" type="password" id="signupPassword" placeholder="Password (min 6)" required minlength="6" autocomplete="new-password">
       <input class="input" type="password" id="signupConfirm" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
       <button class="btn btn-primary" type="submit" id="signupBtn">Create account</button>
-    </form>`;let i=n.querySelector(`#signupForm`),a=n.querySelector(`#signupError`),o=n.querySelector(`#signupBtn`);i.addEventListener(`submit`,async i=>{i.preventDefault(),a.textContent=``;let s=n.querySelector(`#signupName`).value.trim(),c=n.querySelector(`#signupEmail`).value.trim(),l=n.querySelector(`#signupPassword`).value,u=n.querySelector(`#signupConfirm`).value;if(!/^[a-zA-Z0-9_ ]+$/.test(s))a.textContent=`Use letters, numbers, spaces, underscore only.`;else if(l!==u)a.textContent=`Passwords do not match.`;else{o.disabled=!0,o.textContent=`Creating...`;try{let n=await e.createUserWithEmailAndPassword(c,l);await t.collection(`users`).doc(n.user.uid).set({email:c,displayName:s,createdAt:Date.now(),updatedAt:Date.now()},{merge:!0})}catch(e){a.textContent=r(e.code),o.disabled=!1,o.textContent=`Create account`}}})}(a)})),n(a)}(w)});
+    </form>`;let i=n.querySelector(`#signupForm`),a=n.querySelector(`#signupError`),o=n.querySelector(`#signupBtn`);i.addEventListener(`submit`,async i=>{i.preventDefault(),a.textContent=``;let s=n.querySelector(`#signupName`).value.trim(),c=n.querySelector(`#signupEmail`).value.trim(),l=n.querySelector(`#signupPassword`).value,u=n.querySelector(`#signupConfirm`).value;if(!/^[a-zA-Z0-9_ ]+$/.test(s))a.textContent=`Use letters, numbers, spaces, underscore only.`;else if(l!==u)a.textContent=`Passwords do not match.`;else{o.disabled=!0,o.textContent=`Creating...`;try{let n=await e.createUserWithEmailAndPassword(c,l);await t.collection(`users`).doc(n.user.uid).set({email:c,displayName:s,createdAt:Date.now(),updatedAt:Date.now()},{merge:!0})}catch(e){a.textContent=r(e.code),o.disabled=!1,o.textContent=`Create account`}}})}(a)})),n(a)}(k)});

@@ -7,8 +7,11 @@ let currentYear = new Date().getFullYear();
 let currentMonth = new Date().getMonth();
 let selectedDate = getToday();
 let view = 'calendar';
+let dayNotes = {};
 
 const tasksCol = () => db.collection('users').doc(auth.currentUser.uid).collection('tasks');
+const notesDoc = () => db.collection('users').doc(auth.currentUser.uid).collection('notes').doc(selectedDate);
+
 const monthNames = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 const monthTamil = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
 const tamilDays = ['திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி','ஞாயிறு'];
@@ -99,7 +102,6 @@ const css = `
 .cal-weekday .ta { display: block; font-size: 12px; font-weight: 600; color: var(--white); white-space: nowrap; }
 .cal-weekday .en { display: block; font-size: 9px; letter-spacing: 1.5px; color: var(--accent); margin-top: 2px; font-weight: 700; }
 
-/* Full-screen 7-column calendar grid */
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -137,7 +139,6 @@ const css = `
   pointer-events: none;
 }
 
-/* LEVEL 2: Full day complete — steady bright glow (no blink) + more stars */
 .cal-cell.all-done {
   background: linear-gradient(145deg, #133336 0%, #1e5f6b 100%);
   border-color: #7ef2ff;
@@ -155,10 +156,9 @@ const css = `
   color: #010001;
   border-color: #ffffff;
   box-shadow: 0 0 10px rgba(255,255,255,0.8);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* More static sparkles (no blink) */
 .cal-sparkle {
   position: absolute;
   pointer-events: none;
@@ -174,7 +174,6 @@ const css = `
 .cal-sparkle.s5 { bottom: 6px; left: 34%; font-size: 10px; color: #ffe66d; }
 .cal-sparkle.s6 { top: 12px; left: 18px; font-size: 9px; opacity: 0.85; }
 
-/* LEVEL 1: Partial day — small steady glow */
 .cal-cell.partial-done {
   border-color: #46a7b5;
   box-shadow: 0 0 10px rgba(70, 167, 181, 0.45), inset 0 0 8px rgba(54, 125, 138, 0.2);
@@ -185,26 +184,29 @@ const css = `
   color: #ffffff;
 }
 
-/* Missed tasks on a past date */
-.cal-cell.has-missed {
-  border-color: rgba(255, 110, 110, 0.65);
-}
-.cal-cell.has-missed .cal-cell-count {
-  border-color: rgba(255, 110, 110, 0.8);
-  color: #ffd5d5;
-}
-
+.cal-cell.has-missed { border-color: rgba(255, 110, 110, 0.65); }
+.cal-cell.has-missed .cal-cell-count { border-color: rgba(255, 110, 110, 0.8); color: #ffd5d5; }
 .cal-cell.today { border-color: var(--white); box-shadow: inset 0 0 0 1.5px var(--white); }
 .cal-cell.selected { background: var(--panel-2); border-color: var(--white); }
 
 .cal-cell-top { display: flex; justify-content: space-between; align-items: center; min-height: 18px; position: relative; z-index: 2; }
 .cal-cell-dayname { font-size: 9px; letter-spacing: 1.6px; color: var(--accent); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
-.cal-cell-count { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: var(--white); background: rgba(1,0,1,0.6); border: 1px solid var(--line); padding: 2px 7px; border-radius: 20px; white-space: nowrap; }
+.cal-cell-count {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--white);
+  background: rgba(1,0,1,0.6);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
 .cal-cell-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; color: var(--white); line-height: 1; margin: auto 0; position: relative; z-index: 2; }
 .cal-cell-foot { font-size: 9px; letter-spacing: 1.4px; color: var(--dim); text-transform: uppercase; white-space: nowrap; position: relative; z-index: 2; font-weight: 600; }
 
-/* ===== DAY TASKS PAGE ===== */
-.day-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px 0; }
+/* ===== DAY TASKS + MEMORY NOTE PAGE ===== */
+.day-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px 0; flex: 1; display: flex; flex-direction: column; }
 .day-back-row { margin-bottom: 18px; }
 .day-hero { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
 .day-hero-kicker { font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
@@ -227,10 +229,62 @@ const css = `
 .day-task-text { font-size: 15px; color: var(--white); word-break: break-word; }
 .day-task-card.is-done .day-task-text { text-decoration: line-through; color: var(--muted); }
 .day-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--muted); padding: 6px 10px; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; border-radius: 3px; }
-.day-empty { text-align: center; padding: 42px 16px; border: 1px dashed var(--line); border-radius: 5px; color: var(--dim); }
-.day-empty .big { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--white); margin-bottom: 4px; }
+.day-empty { text-align: center; padding: 36px 16px; border: 1px dashed var(--line); border-radius: 5px; color: var(--dim); }
+.day-empty .big { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--white); margin-bottom: 4px; }
 
-/* Mobile: fill screen fully (60%+ / full area used) */
+/* Memory / Note Box */
+.note-box {
+  margin-top: 28px;
+  background: linear-gradient(145deg, #102c2f, #133336);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+}
+.note-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+.note-sub {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.note-textarea {
+  width: 100%;
+  min-height: 130px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--white);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
+.note-textarea:focus { outline: none; border-color: var(--accent); }
+.note-textarea::placeholder { color: var(--dim); }
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.note-status {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
 @media (max-width: 760px) {
   .calendar-page { padding-bottom: 0; }
   .cal-top { padding: 14px 14px; }
@@ -250,12 +304,16 @@ const css = `
   }
   .cal-cell {
     min-height: 84px;
-    padding: 5px 5px 4px;
+    padding: 5px 4px 4px;
   }
   .cal-cell-dayname { display: none; }
   .cal-cell-foot { display: none; }
-  .cal-cell-num { font-size: 34px; margin: auto 0; }
-  .cal-cell-count { font-size: 9px; padding: 1px 5px; }
+  .cal-cell-num { font-size: 38px; margin: auto 0; }
+  .cal-cell-count {
+    font-size: 14px;
+    padding: 2px 8px;
+    font-weight: 800;
+  }
   .cal-sparkle.s1 { font-size: 11px; }
   .cal-sparkle.s2 { font-size: 9px; }
   .cal-sparkle.s3 { font-size: 10px; }
@@ -263,8 +321,10 @@ const css = `
   .cal-sparkle.s5 { font-size: 8px; }
   .cal-sparkle.s6 { display: none; }
   .cal-nav .cal-btn { padding: 7px 10px; font-size: 9px; }
-  .day-wrap { padding: 18px 12px 0; }
+  .day-wrap { padding: 18px 12px 24px; }
   .day-hero-title { font-size: 28px; }
+  .note-title { font-size: 20px; }
+  .note-textarea { min-height: 110px; }
 }
 `;
 
@@ -284,6 +344,24 @@ export async function renderCalendar(root) {
 async function loadAllTasks() {
   const snap = await tasksCol().orderBy('createdAt', 'asc').get();
   window.__allTasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+async function loadNoteForDate(dateStr) {
+  try {
+    const doc = await db.collection('users').doc(auth.currentUser.uid).collection('notes').doc(dateStr).get();
+    return doc.exists ? (doc.data().text || '') : '';
+  } catch (e) {
+    return dayNotes[dateStr] || '';
+  }
+}
+
+async function saveNoteForDate(dateStr, text) {
+  dayNotes[dateStr] = text;
+  await db.collection('users').doc(auth.currentUser.uid).collection('notes').doc(dateStr).set({
+    date: dateStr,
+    text,
+    updatedAt: Date.now()
+  }, { merge: true });
 }
 
 function renderView() {
@@ -397,7 +475,7 @@ function renderMonthPage(host) {
   });
 }
 
-function renderDayPage(host) {
+async function renderDayPage(host) {
   const todayStr = getToday();
   const isFuture = selectedDate > todayStr;
   const dt = new Date(selectedDate + 'T00:00:00');
@@ -409,6 +487,7 @@ function renderDayPage(host) {
     return created <= selectedDate;
   });
   const doneCount = tasks.filter(t => t.completions && t.completions[selectedDate]).length;
+  const savedNote = await loadNoteForDate(selectedDate);
 
   const listHtml = tasks.length === 0
     ? `<div class="day-empty"><div class="big">No tasks for this day</div><div>Add your first task above.</div></div>`
@@ -450,6 +529,16 @@ function renderDayPage(host) {
         <button class="cal-btn cal-btn-solid" id="dayAddBtn">Add Task</button>
       </div>
       <div class="day-list">${listHtml}</div>
+
+      <div class="note-box">
+        <div class="note-title">Daily Note & Memories</div>
+        <div class="note-sub">Reminders • Happy moments • Thoughts</div>
+        <textarea id="dayNoteInput" class="note-textarea" placeholder="Write something to remember about this day...">${escapeHtml(savedNote)}</textarea>
+        <div class="note-actions">
+          <span class="note-status" id="noteStatus">${savedNote ? 'Saved note loaded' : 'No note yet'}</span>
+          <button class="cal-btn cal-btn-solid" id="saveNoteBtn">Save Note</button>
+        </div>
+      </div>
     </div>
   `;
 
@@ -471,8 +560,28 @@ function renderDayPage(host) {
   };
   addBtn.addEventListener('click', addNew);
   input.addEventListener('keypress', e => { if (e.key === 'Enter') addNew(); });
+
   host.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => toggleTaskForDay(btn.dataset.toggle)));
   host.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => deleteTaskForDay(btn.dataset.del)));
+
+  const noteInput = host.querySelector('#dayNoteInput');
+  const saveNoteBtn = host.querySelector('#saveNoteBtn');
+  const noteStatus = host.querySelector('#noteStatus');
+  saveNoteBtn.addEventListener('click', async () => {
+    saveNoteBtn.disabled = true;
+    saveNoteBtn.textContent = 'Saving...';
+    try {
+      await saveNoteForDate(selectedDate, noteInput.value);
+      noteStatus.textContent = 'Saved just now ✓';
+      toast('Note saved', 'success');
+    } catch (e) {
+      noteStatus.textContent = 'Save failed';
+      toast('Could not save note', 'error');
+    } finally {
+      saveNoteBtn.disabled = false;
+      saveNoteBtn.textContent = 'Save Note';
+    }
+  });
 }
 
 async function toggleTaskForDay(taskId) {
